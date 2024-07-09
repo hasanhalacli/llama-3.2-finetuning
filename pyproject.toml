@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llama-3.2-finetuning"
+version = "0.1.0"
+description = "Fine-tune Llama 3.2 with QLoRA for memory-efficient training"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Hasan Halacli", email = "hasan@halacli.com"}
+]
+keywords = ["llama", "fine-tuning", "qlora", "lora", "nlp", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.36.0",
+    "datasets>=2.14.0",
+    "peft>=0.7.0",
+    "trl>=0.7.0",
+    "bitsandbytes>=0.41.0",
+    "accelerate>=0.25.0",
+    "evaluate>=0.4.0",
+    "sentencepiece>=0.1.99",
+    "protobuf>=4.25.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.5.0",
+    "ruff>=0.1.0",
+]
+flash = [
+    "flash-attn>=2.3.0",
+]
+tracking = [
+    "wandb>=0.16.0",
+    "tensorboard>=2.14.0",
+]
+all = [
+    "llama-3.2-finetuning[dev,flash,tracking]",
+]
+
+[project.urls]
+Homepage = "https://github.com/hasanhalacli/llama-3.2-finetuning"
+Repository = "https://github.com/hasanhalacli/llama-3.2-finetuning"
+Issues = "https://github.com/hasanhalacli/llama-3.2-finetuning/issues"
+
+[project.scripts]
+prepare-llama-data = "scripts.prepare_data:main"
+train-llama = "scripts.train:main"
+evaluate-llama = "scripts.evaluate:main"
+merge-lora = "scripts.merge_lora:main"
+generate-llama = "scripts.generate:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "scripts*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=src --cov-report=term-missing"
